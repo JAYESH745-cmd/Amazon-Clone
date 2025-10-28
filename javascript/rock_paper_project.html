@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+    
+</head>
+<body>
+    <p class="heading">Rock Paper Scissors</p>
+    <button onclick="
+    const c_choice=computer_choice();
+    const end=game(c_choice,'Rock');
+    alert(`You ${end}... Computer chooses ${c_choice}`);
+    ">Rock</button>
+    <button onclick="
+    c_choice=computer_choice();
+     end=game(c_choice,'Paper');
+    alert(`You ${end}... Computer chooses ${c_choice}`);
+    ">Paper</button>
+    <button onclick="
+     c_choice=computer_choice();
+     end=game(c_choice,'Scissors');
+    alert(`You ${end}... Computer chooses ${c_choice}`);
+    ">Scissors</button>
+    <script>
+        // const c_choice=computer_choice();
+        
+        function computer_choice() {
+            let c_choice="";
+            const num=Math.random();
+            if(num>=0 && num<1/3){
+                c_choice="Rock";
+            }
+            else if(num>=1/3 && num<2/3){
+                c_choice="Paper";
+            }
+            else if(num>=2/3 && num<1){
+                c_choice="Scissors";
+            }
+            return c_choice;
+        }
+        function game(c_choice,player_move){
+            
+            let result='';
+            if(c_choice==player_move) result='Tie' ;
+            else if((c_choice=='Scissors' && player_move=="Paper") ||(c_choice=='Paper' && player_move=="Rock") ||(c_choice=='Rock' && player_move=="Scissors") ) result='Lost';
+            else if((c_choice=='Scissors' && player_move=="Rock") ||(c_choice=='Paper' && player_move=="Scissors") ||(c_choice=='Rock' && player_move=="Paper")) result='Won';
+            return result;
+        }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+</head>
+<body>
+    <p>
+        To-Do List
+    </p>
+    <input placeholder="Enter Task" class="enter" onkeydown="
+    if(event.key=='Enter'){
+        add();
+    }">
+    <button onclick="add()">Add</button>
+    <div class="tasks"></div>
+
+    <script>
+        const to_do=[];
+        function print(){
+            let addd='';
+            for(let i=0;i<to_do.length;i++){
+                let h=to_do[i];
+                addd+=`<p>${h}</p>`;
+                document.querySelector('.tasks').innerHTML=addd;
+            }
+            
+        }
+        function add(){
+            const read=document.querySelector('.enter');
+            const p=read.value;
+            to_do.push(p);
+            console.log(to_do);
+            read.value='';
+            
+            print();
+
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom</title>
+    <style>
+        .Yt{
+            /* width: 100px;
+            height:30px; */
+            background-color:black;
+            color:azure;
+            border-radius:50px;
+            /* font-size: 17px; */
+            border:none;
+            font-weight: bold;
+            cursor:pointer;
+            padding-right: 15px;
+            padding-left: 15px;
+            padding-top: 10px;
+            padding-bottom: 10px; 
+            margin-bottom: 50px;
+        }
+        .after-click{
+            color:black;
+            background-color: rgb(240,240,240);
+        
+        }
+        body{
+            font-family: arial;
+        }
+    </style>
+</head>
+<body>
+    <p>YouTube Subscribe Button</p>
+    <button  onclick="
+    const b=document.querySelector('.Yt');
+    if(b.innerHTML==='Subscribe'){ 
+        b.innerHTML='Subscribed';
+        b.classList.add('after-click');
+
+    }
+    else {b.innerHTML='Subscribe'; b.classList.remove('after-click');}
+    " class="Yt">Subscribe</button>
+<p>
+    Amazon Shipping calculator <br> Orders under $40 = +$10 shipping. <br>  Orders over $40 = free shipping. 
+</p>
+<input class="in" placeholder="Cost of Order" onkeydown="enter(event)"  > 
+<button class="amount" onclick="
+    total();   
+">Calculate</button>
+<p class="print"></p>
+<script>
+    function enter(event){
+        if(event.key=='Enter') total();
+    }
+    function total(){
+        const h=document.querySelector('.in');
+    let val=Number(h.value); 
+    if(val<40){
+        val+=10;
+    }
+    document.querySelector('.print').innerHTML=`$${val}`;
+    }
+</script>
+
+</body>
+</html>

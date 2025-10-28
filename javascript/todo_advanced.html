@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .ad{
+            background-color: green;
+        }
+        .del{
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <p>
+        ToDo List
+    </p>
+    <input placeholder="Enter Task" class="enter">
+    <input type="date" class="cal" >
+    <input type="time" class="samay">
+    <button onclick="add()" class="ad">Add</button>
+    <div class="og"></div>
+    <script>
+        const todo=[];
+        // print();
+        function add(){
+            const task=document.querySelector('.enter');
+            const time=document.querySelector('.cal');
+            const samay=document.querySelector('.samay');
+            let b=task.value;
+            let c=time.value;
+            let d=samay.value;
+            todo.push({name:b,dueDate:c,time:d});  
+            console.log(todo); 
+            print();         
+        }
+        function print(){
+            let s='';
+            for(let i=0;i<todo.length;i++){
+                const obj=todo[i];
+                let name=obj.name;
+                let dat=obj.dueDate;
+                let t=obj.time;
+                s+=`<pre>${name}      ${dat}  ${t}<button onclick="deleete(${i});" class="del">Delete</button></pre>`;
+                document.querySelector('.og').innerHTML=s;
+            }
+        }
+        function deleete(index){
+            todo.splice(index,1);
+            print();
+        }
+    </script>
+</body>
+</html>

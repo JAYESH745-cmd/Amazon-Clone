@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Excercise 1</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function App(){
+        let count=0;
+        function IncreaseCount(){
+            count++;
+            let a=document.querySelector('.bt');
+            a.innerHTML=`Clicked ${count}`;
+             return a;
+        }
+        function ResetCount(){
+            let b=IncreaseCount();
+            count=0;
+            b.innerHTML="Click";
+        }
+        return (
+            <>
+                <button onClick={IncreaseCount} className="bt">Click</button>
+                <button onClick={ResetCount} className="bt1">Reset </button>
+            </>
+        )
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

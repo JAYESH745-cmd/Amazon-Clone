@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+    <style>
+        body{
+            background: rgb(25,25,25);
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            
+        } 
+        .heading{
+           font-weight: bold;
+            font-size: 30px;
+        }
+         .emoji{
+            border: solid;
+            height: 120px;
+            width:120px;
+            border-color: white;
+            border-radius: 100%;
+            padding:19px;
+            color: black;
+             background-color:transparent; 
+            margin-right:5px ;
+            margin-left:5px ;        
+        } 
+        .image{
+            height:50px;
+            
+        }
+        .line1{
+            font-weight: bold;
+            font-size: larger;
+        }
+    </style>
+</head>
+<body>
+    
+    <p class="heading">Rock Paper Scissors</p>
+    <button class="emoji" onclick="
+    const c_choice=computer_choice();
+    const end=game(c_choice,'Rock');
+    update(end);
+    print(end,'Rock',c_choice)
+    "><img class="image" src="rock-emoji.png"></button>
+    <button class="emoji" onclick="
+    c_choice=computer_choice();
+     end=game(c_choice,'Paper');
+     update(end);
+     print(end,'Paper',c_choice);
+    "><img class="image" src="paper-emoji.png"></button>
+    <button class="emoji" onclick="
+     c_choice=computer_choice();
+     end=game(c_choice,'Scissors');
+     update(end);
+     print(end,'Scissors',c_choice);
+    "><img class="image" src="scissors-emoji.png"></button>
+    <p class="line1"></p>
+    <p class="line2"></p>
+    <p class="line3">Wins: 0, Losses: 0, Ties: 0</p>
+    
+    <button onclick="
+    Object.keys(score).forEach(key=>score[key]=0);
+    document.querySelector('.line3').innerHTML='Wins:0 Losses:0 Ties:0';
+    ">Reset Score</button>
+    <button onclick="
+   
+    const v=document.querySelector('.play');
+    if(v.innerHTML==='Autoplay'){
+        v.innerHTML='StopPlay';
+        x=setInterval(function(){
+        c_choice=computer_choice();
+        p_choice=player_choice();
+        result=game(c_choice,p_choice);
+        update(result);
+        print(result,p_choice,c_choice);
+        },2000);
+    }
+    else {
+        v.innerHTML='Autoplay';
+        clearInterval(x);
+        x=null;
+
+    }
+    " class="play"
+    >Autoplay</button>
+    <script>
+        // const c_choice=computer_choice();
+         let x=null;
+        const score={Wins:0, Losses:0, Ties:0};
+
+        function player_choice(){
+            let p_choice='';
+            const n=Math.random();
+             if(n>=0 && n<1/3){
+                p_choice="Rock";
+            }
+            else if(n>=1/3 && n<2/3){
+                p_choice="Paper";
+            }
+            else if(n>=2/3 && n<1){
+                p_choice="Scissors";
+            }
+            return p_choice;
+        }
+        
+        function computer_choice() {
+            let c_choice="";
+            const num=Math.random();
+            if(num>=0 && num<1/3){
+                c_choice="Rock";
+            }
+            else if(num>=1/3 && num<2/3){
+                c_choice="Paper";
+            }
+            else if(num>=2/3 && num<1){
+                c_choice="Scissors";
+            }
+            return c_choice;
+        }
+        function game(c_choice,player_move){
+            
+            let result='';
+            if(c_choice==player_move) result='Tie' ;
+            else if((c_choice=='Scissors' && player_move=="Paper") ||(c_choice=='Paper' && player_move=="Rock") ||(c_choice=='Rock' && player_move=="Scissors") ) result='Lost';
+            else if((c_choice=='Scissors' && player_move=="Rock") ||(c_choice=='Paper' && player_move=="Scissors") ||(c_choice=='Rock' && player_move=="Paper")) result='Won';
+            return result;
+        }
+        function update(result){
+            if(result=="Won") score.Wins+=1;
+            else if(result=="Lost") score.Losses+=1;
+            else if(result=="Tie") score.Ties+=1;
+        }
+
+        function print(result,choice,c_choice){
+            const a=document.querySelector('.line1');
+            const b=document.querySelector('.line2');
+            const c=document.querySelector('.line3');
+            a.innerHTML=` You ${result}.`;
+            b.innerHTML=`You <img class="image" src="${choice}-emoji.png">  Computer <img  class="image" src="${c_choice}-emoji.png" >`;
+            c.innerHTML=`Wins:${score.Wins} Losses:${score.Losses} Ties:${score.Ties}`; 
+
+        }
+        //  document.body.addEventListener("keydown",(event)=>{
+        //     console.log(event);
+        //  })
+
+    </script>
+    
+</body>
+</html>
